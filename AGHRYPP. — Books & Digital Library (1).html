@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGHRYPP. — Books & Digital Library</title>
+<meta name="claude:search" content="Prototipe toko buku premium AGHRYPP bergaya perpustakaan mewah. Menjual buku fisik dan ebook, dengan rak 3D, perpustakaan pribadi, dan pembaca ebook bernuansa hitam dan emas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--gold:#C9A66B;--mocha:#24211D;--ivory:#E9E2D5;--line:rgba(201,166,107,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--black);color:var(--ivory);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.6;min-height:100%}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;letter-spacing:.02em}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer;background:none;border:1px solid var(--gold);color:var(--gold);padding:.7rem 1.3rem;letter-spacing:.15em;text-transform:uppercase;font-size:.7rem;transition:.3s}
+button:hover,button.on{background:var(--gold);color:var(--black)}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;padding-top:calc(1.2rem + env(safe-area-inset-top,0px));z-index:20;background:linear-gradient(var(--black) 60%,transparent)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.3em;color:var(--gold)}
+nav{display:flex;gap:1.8rem;align-items:center}
+nav a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;transition:.3s}
+nav a:hover,nav a.on{opacity:1;color:var(--gold)}
+.cartbtn{font-size:.7rem;letter-spacing:.15em;color:var(--gold);border:1px solid var(--gold);padding:.4rem .9rem}
+main{max-width:1200px;margin:auto;padding:8rem 2rem 5rem;min-height:100vh}
+.view{display:none}.view.on{display:block;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.lead{opacity:.75;max-width:32rem;margin:1.2rem 0 2.2rem}
+.divider{height:1px;background:var(--line);margin:4rem 0}
+.hero{min-height:72vh;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.98}
+.hero h1 em{color:var(--gold);font-style:italic}
+.stage{perspective:1400px;height:440px;display:flex;justify-content:center;align-items:center}
+.shelf{display:flex;gap:1.4rem;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-18deg);animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateX(8deg) rotateY(-18deg)}50%{transform:rotateX(4deg) rotateY(-8deg)}}
+.book3d{width:150px;height:220px;position:relative;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}
+.book3d:hover{transform:translateY(-14px) rotateY(-24deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem .9rem;border:1px solid rgba(201,166,107,.35);box-shadow:inset 6px 0 12px rgba(0,0,0,.35),0 30px 40px -10px rgba(0,0,0,.8)}
+.face small{font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.face strong{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.1;font-weight:600}
+.face span{font-size:.6rem;opacity:.7}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,166,107,.18),transparent 65%);filter:blur(10px);animation:pulse 6s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.6}}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:2rem 0}
+.filters button{padding:.5rem 1rem;font-size:.62rem;border-color:var(--line);color:var(--ivory)}
+.filters button.on{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2.4rem 2rem;margin-top:2rem}
+.card{border:1px solid var(--line);background:linear-gradient(160deg,var(--mocha),var(--black));padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;transition:.4s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.cover{height:250px;position:relative;border:1px solid rgba(201,166,107,.35);display:flex;flex-direction:column;justify-content:space-between;padding:1.2rem;box-shadow:0 20px 30px -12px rgba(0,0,0,.9)}
+.cover strong{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;line-height:1.1}
+.cover small{font-size:.55rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.card h3{font-size:1.4rem}
+.card .by{font-size:.78rem;opacity:.6}
+.prices{display:flex;justify-content:space-between;font-size:.8rem;border-top:1px solid var(--line);padding-top:.8rem;margin-top:auto}
+.prices b{color:var(--gold);font-weight:400}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.acts button{flex:1;padding:.6rem .4rem;font-size:.6rem}
+.badge{font-size:.6rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.hero-sm{padding:2rem 0}
+.hero-sm h1{font-size:clamp(2.6rem,5vw,4.2rem);line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.box{border:1px solid var(--line);padding:2rem;background:var(--mocha)}
+.box h3{font-size:1.5rem;margin-bottom:.6rem}
+.box p{font-size:.9rem;opacity:.75}
+.lib-row{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;border-bottom:1px solid var(--line);padding:1.4rem 0;flex-wrap:wrap}
+.lib-row .info h3{font-size:1.5rem}
+.progress{height:2px;background:var(--line);width:200px;margin-top:.6rem}
+.progress i{display:block;height:100%;background:var(--gold)}
+.empty{opacity:.6;padding:3rem 0}
+#cartPanel{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--mocha);border-left:1px solid var(--gold);transform:translateX(105%);transition:.5s;z-index:40;padding:2rem;display:flex;flex-direction:column;gap:1rem}
+#cartPanel.open{transform:none}
+#cartPanel .items{flex:1;overflow:auto}
+.ci{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.8rem 0;font-size:.85rem;gap:1rem}
+.total{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:1.4rem}
+.total b{color:var(--gold);font-weight:400}
+#reader{position:fixed;inset:0;background:#0d0c0b;z-index:50;display:none;flex-direction:column}
+#reader.open{display:flex}
+.rtop{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.6rem;border-bottom:1px solid var(--line);gap:1rem;flex-wrap:wrap}
+.rtop .btns{display:flex;gap:.5rem}
+.rtop button{padding:.4rem .8rem;font-size:.6rem}
+.rbody{flex:1;overflow:auto;position:relative;padding:3rem 1.5rem}
+.page{max-width:660px;margin:auto;font-family:'Cormorant Garamond',Georgia,serif;font-size:var(--fs,1.25rem);line-height:1.85;color:var(--ink,#E9E2D5)}
+.page p{margin-bottom:1.1rem}
+.page h2{font-size:1.8em;margin-bottom:1rem;color:var(--ink,#E9E2D5)}
+.wm{position:fixed;inset:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;opacity:.07;font-size:.8rem;letter-spacing:.2em;transform:rotate(-24deg) scale(1.4);overflow:hidden;z-index:2}
+.wm span{white-space:nowrap;padding:1.5rem}
+.reader-night{--ink:#E9E2D5}
+.reader-day{--ink:#2a251f;background:#EFE8DA!important}
+#reader.reader-day{background:#EFE8DA}
+#reader.reader-day .rtop{color:#2a251f}
+#reader.reader-day .rtop button{color:#2a251f;border-color:#2a251f}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translate(-50%,150%);background:var(--gold);color:var(--black);padding:.9rem 1.6rem;font-size:.8rem;letter-spacing:.05em;transition:.5s;z-index:60}
+.toast.on{transform:translate(-50%,0)}
+footer{text-align:center;padding:3rem 1rem;font-size:.65rem;letter-spacing:.3em;opacity:.45;border-top:1px solid var(--line)}
+@media(max-width:820px){.hero,.two{grid-template-columns:1fr}.stage{height:320px}nav a:not(.cartbtn){display:none}header{padding:1rem}main{padding-top:6.5rem}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:45;padding:3rem 1rem}
+.modal.open{display:flex}
+.mbox{background:var(--mocha);border:1px solid var(--gold);padding:2rem;width:min(560px,100%)}
+.fld{width:100%;background:var(--black);border:1px solid var(--line);color:var(--ivory);padding:.8rem;margin-bottom:.7rem;font:inherit;font-size:.9rem}
+.fld:focus{outline:none;border-color:var(--gold)}
+textarea.fld{resize:vertical}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;min-width:620px}
+.tbl th,.tbl td{padding:.8rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.tbl button{padding:.35rem .6rem;font-size:.55rem}
+.lbl{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .5rem}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">AGHRYPP.</a>
+  <nav>
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#books" data-nav="books">Books</a>
+    <a href="#ebooks" data-nav="ebooks">Ebooks</a>
+    <a href="#library" data-nav="library">Library</a>
+    <a href='#about' data-nav='about'>About</a>
+    <a href='#orders' data-nav='orders'>Pesanan</a>
+    <a href='#admin' data-nav='admin'>Admin</a>
+    <button class="cartbtn" onclick="toggleCart()">Keranjang (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Est. 2026 · Private Reading Experience</p>
+        <h1>A World<br><em>Beyond Pages.</em></h1>
+        <p class="lead">Discover. Collect. Read. Experience. Koleksi buku fisik dan ebook pilihan, dikurasi untuk pembaca yang menghargai setiap halaman.</p>
+        <div class="acts" style="max-width:420px">
+          <button onclick="go('books')">Explore Collection</button>
+          <button onclick="go('ebooks')">Ebook Eksklusif</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="shelf" id="heroShelf"></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="eyebrow">Featured Collection</p>
+    <h2 style="font-size:2.6rem;margin-bottom:1.5rem">Koleksi Pilihan</h2>
+    <div class="grid" id="featGrid"></div>
+  </section>
+
+  <!-- BOOKS -->
+  <section class="view" id="v-books">
+    <p class="eyebrow">Physical Books</p>
+    <h1 class="hero-sm"><h1 style="font-size:3.6rem">Book Gallery</h1></h1>
+    <div class="filters" id="filtersBooks"></div>
+    <div class="grid" id="gridBooks"></div>
+  </section>
+
+  <!-- EBOOKS -->
+  <section class="view" id="v-ebooks">
+    <p class="eyebrow">Digital Library</p>
+    <h1 style="font-size:3.6rem">Ebook Eksklusif</h1>
+    <p class="lead">Dibaca langsung di website melalui Reading Room. Setiap ebook terikat pada akun pembelinya.</p>
+    <div class="filters" id="filtersEbooks"></div>
+    <div class="grid" id="gridEbooks"></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="v-library">
+    <p class="eyebrow">My Library</p>
+    <h1 style="font-size:3.6rem">Perpustakaan Saya</h1>
+    <p class="lead">Ebook yang telah Anda miliki. Akses dibuka otomatis setelah pembayaran berhasil.</p>
+    <div id="libList"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about">
+    <p class="eyebrow">Tentang Kami</p>
+    <h1 style="font-size:3.6rem">More than a book.<br><em style="color:var(--gold)">An experience.</em></h1>
+    <p class="lead">AGHRYPP. dirancang sebagai perpaduan luxury library, modern bookstore, dan ruang baca digital yang privat.</p>
+    <div class="divider"></div>
+    <div class="two">
+      <div class="box"><h3>Elegant</h3><p>Tampilan yang tenang, hitam dan emas, dengan ruang kosong yang memberi napas pada setiap buku.</p></div>
+      <div class="box"><h3>Exclusive</h3><p>Ebook hanya dibuka oleh pemiliknya. Tidak ada tombol unduh, dan setiap halaman memuat identitas pembaca.</p></div>
+      <div class="box"><h3>Intellectual</h3><p>Kurasi yang berfokus pada filsafat, sastra, dan pengetahuan yang bertahan lintas zaman.</p></div>
+      <div class="box"><h3>Immersive</h3><p>Rak buku 3D, animasi halus, dan pengalaman membaca yang bisa diatur sesuai selera.</p></div>
+    </div>
+  </section>
+  <!-- PESANAN -->
+  <section class='view' id='v-orders'>
+    <p class='eyebrow'>Pesanan Saya</p>
+    <h1 style='font-size:3.6rem'>Pesanan</h1>
+    <p class='lead'>Pantau buku fisik dari pembayaran sampai diterima. Ebook langsung tersedia di My Library.</p>
+    <div class='filters' id='orderTabs'></div>
+    <div id='orderList'></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class='view' id='v-admin'>
+    <div id='adminGate' class='box' style='max-width:420px;margin:auto'>
+      <p class='eyebrow'>Admin Area</p>
+      <h2 style='font-size:2rem;margin-bottom:1rem'>Masuk Admin</h2>
+      <input class='fld' id='aUser' placeholder='Username'>
+      <input class='fld' id='aPass' type='password' placeholder='Password'>
+      <button onclick='adminLogin()' style='width:100%'>Masuk</button>
+      <p style='font-size:.7rem;opacity:.5;margin-top:1rem'>Prototipe: username <b>admin</b>, password <b>aghrypp2026</b>. Di produksi, login diverifikasi di server.</p>
+    </div>
+    <div id='adminPanel' style='display:none'>
+      <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem'>
+        <div><p class='eyebrow'>Admin</p><h1 style='font-size:3rem'>Dashboard</h1></div>
+        <button onclick='adminLogout()'>Keluar</button>
+      </div>
+      <div class='filters' style='margin-top:1.5rem'>
+        <button class='atab on' onclick='setAdminTab(0)'>Katalog Buku</button>
+        <button class='atab' onclick='setAdminTab(1)'>Pesanan</button>
+      </div>
+      <div id='aKatalog'>
+        <button onclick='openBookForm(null)' style='margin-bottom:1.5rem'>+ Tambah Buku</button>
+        <div id='bookForm' class='box' style='display:none;margin-bottom:2rem'>
+          <h3 id='fbTitle' style='font-size:1.6rem;margin-bottom:1rem'></h3>
+          <div class='two'>
+            <div><input class='fld' id='fT' placeholder='Judul'><input class='fld' id='fA' placeholder='Penulis'><input class='fld' id='fC' placeholder='Kategori'><input class='fld' id='fPg' type='number' placeholder='Jumlah halaman'></div>
+            <div><input class='fld' id='fP' type='number' placeholder='Harga fisik (Rp)'><input class='fld' id='fE' type='number' placeholder='Harga ebook (Rp)'><input class='fld' id='fStock' type='number' placeholder='Stok'><textarea class='fld' id='fS' rows='3' placeholder='Sinopsis'></textarea></div>
+          </div>
+          <div style='display:flex;gap:1rem;align-items:center;margin-bottom:.7rem;flex-wrap:wrap'>
+            <div id='coverPrev' style='width:110px;height:160px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none'></div>
+            <div style='flex:1;min-width:180px'>
+              <p class='lbl' style='margin-top:0'>Gambar Sampul</p>
+              <input class='fld' id='fImgFile' type='file' accept='image/*' onchange='onCoverFile(this)'>
+              <button onclick='removeCover()'>Hapus Gambar</button>
+            </div>
+          </div>
+          <div class='acts'><button onclick='saveBook()'>Simpan</button><button onclick='closeBookForm()'>Batal</button></div>
+        </div>
+        <div style='overflow-x:auto'><table class='tbl'><thead><tr><th>Buku</th><th>Kategori</th><th>Fisik</th><th>Ebook</th><th>Stok</th><th></th></tr></thead><tbody id='aRows'></tbody></table></div>
+      </div>
+      <div id='aPesanan' style='display:none;margin-top:1.5rem'><div id='aOrders'></div></div>
+    </div>
+  </section>
+</main>
+
+<div id='checkout' class='modal'>
+  <div class='mbox'>
+    <div style='display:flex;justify-content:space-between;align-items:center'><h2 style='font-size:1.8rem'>Checkout</h2><button onclick='closeCheckout()'>Tutup</button></div>
+    <div id='coItems' style='margin:1rem 0'></div>
+    <div id='coShip'>
+      <p class='lbl'>Pengiriman</p>
+      <input class='fld' id='fNama' placeholder='Nama penerima' oninput='checkoutDraft.nama=this.value'>
+      <input class='fld' id='fHp' placeholder='Nomor HP' oninput='checkoutDraft.hp=this.value'>
+      <textarea class='fld' id='fAlamat' rows='3' placeholder='Alamat lengkap' oninput='checkoutDraft.alamat=this.value'></textarea>
+      <p class='lbl'>Kurir</p>
+      <div class='filters' id='coKurir' style='margin-top:0'></div>
+    </div>
+    <p class='lbl'>Metode Pembayaran</p>
+    <div class='filters' id='coBayar' style='margin-top:0'></div>
+    <div class='prices'><span>Subtotal</span><b id='coSub'></b></div>
+    <div class='prices'><span>Ongkir</span><b id='coOngkir'></b></div>
+    <div class='total' style='margin:1.2rem 0'><span>Total</span><b id='coTotal'></b></div>
+    <button onclick='placeOrder()' style='width:100%'>Buat Pesanan</button>
+    <p style='font-size:.7rem;opacity:.5;text-align:center;margin-top:.8rem'>Pembayaran aktual via Midtrans, tahap backend</p>
+  </div>
+</div>
+<div id="cartPanel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="font-size:1.8rem">Keranjang</h2>
+    <button onclick="toggleCart()">Tutup</button>
+  </div>
+  <div class="items" id="cartItems"></div>
+  <div class="total"><span>Total</span><b id="cartTotal">Rp 0</b></div>
+  <button onclick="checkout()" style="width:100%">Checkout</button>
+  <p style="font-size:.7rem;opacity:.5;text-align:center">Pembayaran via Midtrans — tahap backend</p>
+</div>
+
+<div id="reader">
+  <div class="rtop">
+    <div>
+      <div class="eyebrow" style="margin:0" id="rTitle">Reading Room</div>
+      <span style="font-size:.7rem;opacity:.6" id="rMeta"></span>
+    </div>
+    <div class="btns">
+      <button onclick="fontSize(-.1)">A−</button>
+      <button onclick="fontSize(.1)">A+</button>
+      <button onclick="toggleNight()" id="nightBtn">Mode Siang</button>
+      <button onclick="closeReader()">Tutup</button>
+    </div>
+  </div>
+  <div class="rbody" id="rBody"><div class="wm" id="wm"></div><div class="page" id="rPage"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer>AGHRYPP. · BOOKS & DIGITAL LIBRARY · A PRIVATE WORLD OF KNOWLEDGE</footer>
+
+<script>
+const BOOKS = [
+  {id:1,t:"Meditations",a:"Marcus Aurelius",cat:"Filsafat",pg:254,p:185000,e:65000,c:"#2b241b",g:"#C9A66B",feat:1,
+   s:"Catatan pribadi seorang kaisar tentang disiplin diri, kebajikan, dan menerima apa yang tidak bisa dikendalikan."},
+  {id:2,t:"Walden",a:"Henry David Thoreau",cat:"Sastra",pg:352,p:210000,e:72000,c:"#1d2420",g:"#D8C08E",feat:1,
+   s:"Refleksi tentang kesederhanaan dan hidup di tepi danau, tempat setiap musim menjadi pelajaran."},
+  {id:3,t:"The Art of War",a:"Sun Tzu",cat:"Strategi",pg:128,p:125000,e:45000,c:"#2a1a1a",g:"#C9A66B",feat:1,
+   s:"Risalah strategi kuno tentang persiapan, pengetahuan diri, dan kemenangan tanpa pertempuran."},
+  {id:4,t:"Pride and Prejudice",a:"Jane Austen",cat:"Sastra",pg:432,p:198000,e:69000,c:"#20232b",g:"#E0C88F",feat:0,
+   s:"Kisah cinta, kelas sosial, dan kecerdasan yang tajam dalam masyarakat Inggris abad ke-19."},
+  {id:5,t:"The Gold Bug",a:"Edgar Allan Poe",cat:"Misteri",pg:96,p:95000,e:39000,c:"#2a2514",g:"#C9A66B",feat:0,
+   s:"Cerita sandi dan teka-teki harta karun yang menguji ketajaman berpikir pembacanya."},
+  {id:6,t:"Dialogues of Plato",a:"Plato",cat:"Filsafat",pg:410,p:230000,e:78000,c:"#1f1c2a",g:"#D7B77A",feat:0,
+   s:"Percakapan para filsuf Athena tentang keadilan, jiwa, dan hakikat pengetahuan."}
+];
+const CATS = ["Semua","Filsafat","Sastra","Strategi","Misteri"];
+let cart = [];
+let owned = [2, 5];
+let filt = {books:"Semua", ebooks:"Semua"};
+let readingId = null, night = true, fs = 1.25;
+
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+
+function coverHTMLOld(b, small){
+  return `<div class="${small?'face':'cover'}" style="background:linear-gradient(135deg,${b.c},#080808);${small?'':''}">
+    <small>${b.cat}</small>
+    <div><strong>${b.t}</strong><br><span style="font-size:.7rem;opacity:.7">${b.a}</span></div>
+  </div>`;
+}
+
+function renderHero(){
+  const picks = BOOKS.slice(0,4);
+  document.getElementById('heroShelf').innerHTML = picks.map((b,i)=>
+    `<div class="book3d" onclick="go('books')" style="transform:translateZ(${i%2?20:0}px) translateY(${i%2?-12:0}px)">
+       <div class="face" style="background:linear-gradient(160deg,${b.g}22,${b.c} 40%,#080808);transform:translateZ(12px)">
+         <small>${b.cat}</small>
+         <div><strong>${b.t}</strong><br><span>${b.a}</span></div>
+       </div>
+       <div class="face" style="background:${b.c};transform:rotateY(90deg) translateZ(75px);width:24px;left:calc(50% - 12px)"></div>
+     </div>`).join("");
+}
+
+function bookCardOld(b, mode){
+  const isOwned = owned.includes(b.id);
+  const actions = mode==="books"
+    ? `<button onclick="addCart(${b.id},'phys')">+ Fisik</button>`
+    : (isOwned
+        ? `<button class="on" onclick="openReader(${b.id})">Baca</button>`
+        : `<button onclick="addCart(${b.id},'ebook')">Beli Ebook</button>`);
+  const price = mode==="books"
+    ? `<span>Fisik <b>${rp(b.p)}</b></span>`
+    : `<span>Ebook <b>${rp(b.e)}</b></span>`;
+  return `<article class="card">
+    ${coverHTML(b)}
+    <div class="badge">${isOwned && mode==="ebooks" ? "Dimiliki" : b.cat}</div>
+    <h3>${b.t}</h3>
+    <div class="by">${b.a} · ${b.pg} hlm</div>
+    <p style="font-size:.82rem;opacity:.7">${b.s}</p>
+    <div class="prices">${price}${mode==="books"?`<span style="opacity:.6">Ebook ${rp(b.e)}</span>`:""}</div>
+    <div class="acts">${actions}</div>
+  </article>`;
+}
+
+function renderFilters(key, containerId, gridId, mode){
+  document.getElementById(containerId).innerHTML = CATS.map(c=>
+    `<button class="${filt[key]===c?'on':''}" onclick="setFilt('${key}','${c}')">${c}</button>`).join("");
+  const list = BOOKS.filter(b=> filt[key]==="Semua" || b.cat===filt[key]);
+  document.getElementById(gridId).innerHTML = list.length
+    ? list.map(b=>bookCard(b,mode)).join("")
+    : `<p class="empty">Belum ada koleksi di kategori ini.</p>`;
+}
+
+function setFilt(key,c){ filt[key]=c; renderAll(); }
+
+function renderFeat(){
+  document.getElementById('featGrid').innerHTML = BOOKS.filter(b=>b.feat).map(b=>bookCard(b,"books")).join("");
+}
+
+function renderLibrary(){
+  const list = BOOKS.filter(b=>owned.includes(b.id));
+  document.getElementById('libList').innerHTML = list.length ? list.map((b,i)=>{
+    const pct = [64,28,91][i%3];
+    return `<div class="lib-row">
+      <div style="display:flex;gap:1.4rem;align-items:center">
+        <div style="width:70px">${coverHTML(b)}</div>
+        <div class="info"><h3>${b.t}</h3><p style="font-size:.8rem;opacity:.6">${b.a}</p>
+          <div class="progress"><i style="width:${pct}%"></i></div>
+          <p style="font-size:.7rem;opacity:.5;margin-top:.4rem">${pct}% · Lanjutkan membaca</p></div>
+      </div>
+      <button onclick="openReader(${b.id})">Lanjutkan</button>
+    </div>`;}).join("") : `<p class="empty">Perpustakaan Anda masih kosong.</p>`;
+}
+
+function renderAllOld(){
+  renderHero();
+  renderFeat();
+  renderFilters("books","filtersBooks","gridBooks","books");
+  renderFilters("ebooks","filtersEbooks","gridEbooks","ebooks");
+  renderLibrary();
+  renderCart();
+}
+
+const VIEWS = ["home","books","ebooks","library","orders","about","admin"];
+function show(name){
+  VIEWS.forEach(v=>document.getElementById('v-'+v).classList.toggle('on', v===name));
+  document.querySelectorAll('nav a[data-nav]').forEach(a=>a.classList.toggle('on', a.dataset.nav===name));
+  window.scrollTo({top:0});
+}
+function route(){
+  const h = (location.hash||"#home").slice(1);
+  show(VIEWS.includes(h)?h:"home");
+}
+function go(name){ location.hash = name; }
+window.addEventListener('hashchange', route);
+
+function addCart(id, type){
+  const key = id+type;
+  if(cart.find(i=>i.key===key)){ toast("Sudah ada di keranjang"); return; }
+  const b = BOOKS.find(x=>x.id===id);
+  cart.push({key, id, type, name:b.t, price: type==="ebook"?b.e:b.p});
+  renderCart(); toast("Ditambahkan: "+b.t);
+}
+function removeCart(key){ cart = cart.filter(i=>i.key!==key); renderCart(); }
+function renderCart(){
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('cartTotal').textContent = rp(total);
+  document.getElementById('cartItems').innerHTML = cart.length
+    ? cart.map(i=>`<div class="ci"><span>${i.name}<br><span style="opacity:.55;font-size:.7rem">${i.type==="ebook"?"Ebook":"Buku fisik"}</span></span>
+        <span>${rp(i.price)} <button style="padding:.2rem .5rem;font-size:.55rem;margin-left:.4rem" onclick="removeCart('${i.key}')">×</button></span></div>`).join("")
+    : `<p class="empty" style="padding:1rem 0">Keranjang masih kosong.</p>`;
+}
+function toggleCart(){ document.getElementById('cartPanel').classList.toggle('open'); }
+function checkoutOld(){
+  if(!cart.length){ toast("Keranjang kosong"); return; }
+  const ebooks = cart.filter(i=>i.type==="ebook").map(i=>i.id);
+  ebooks.forEach(id=>{ if(!owned.includes(id)) owned.push(id); });
+  cart = []; renderAll(); toggleCart();
+  toast("Simulasi: pembayaran berhasil. Ebook masuk ke My Library.");
+  go('library');
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), 2400);
+}
+
+const SAMPLE = [
+  "Teks ini adalah contoh tampilan Reading Room. Konten asli setiap ebook akan dialirkan halaman demi halaman dari server, bukan diunduh ke perangkat pembaca.",
+  "Setiap halaman memuat watermark identitas akun pembeli. Dengan begitu, setiap salinan dapat ditelusuri kembali ke pemilik yang sah.",
+  "Ketenangan adalah sebuah pilihan. Pembaca yang duduk dengan buku di tangan, tanpa gangguan, sedang melakukan sesuatu yang sangat jarang di zaman ini.",
+  "Pada halaman berikutnya, Anda akan menemukan bab, catatan kaki, dan penanda halaman yang tersimpan otomatis di akun Anda."
+];
+
+function openReader(id){
+  if(!owned.includes(id)){ toast("Ebook ini belum dimiliki"); return; }
+  readingId = id;
+  const b = BOOKS.find(x=>x.id===id);
+  document.getElementById('rTitle').textContent = b.t;
+  document.getElementById('rMeta').textContent = b.a + " · " + b.pg + " halaman";
+  document.getElementById('rPage').innerHTML =
+    `<h2>${b.t}</h2><p><em>${b.a}</em></p>` + SAMPLE.map(p=>`<p>${p}</p>`).join("");
+  const wm = document.getElementById('wm');
+  const who = "DIBACA OLEH · AKUN #AGH-" + String(1000+id*37).padStart(5,'0');
+  wm.innerHTML = Array.from({length:40},()=>`<span>${who}</span>`).join("");
+  document.getElementById('reader').classList.add('open');
+  document.body.style.overflow = "hidden";
+  applyReaderTheme();
+}
+function closeReader(){
+  document.getElementById('reader').classList.remove('open');
+  document.body.style.overflow = "";
+}
+function fontSize(d){ fs = Math.min(1.9, Math.max(.95, fs+d)); document.getElementById('rPage').style.setProperty('--fs', fs+'rem'); }
+function toggleNight(){ night = !night; applyReaderTheme(); }
+function applyReaderTheme(){
+  const r = document.getElementById('reader');
+  r.classList.toggle('reader-day', !night);
+  document.getElementById('nightBtn').textContent = night ? "Mode Siang" : "Mode Malam";
+  document.getElementById('rPage').style.setProperty('--fs', fs+'rem');
+}
+document.addEventListener('keydown', e=>{ if(e.key==="Escape"){ closeReader(); } });
+
+// ===== v2: stok, checkout, pesanan, admin =====
+const $ = id => document.getElementById(id);
+const STOCK0 = {1:12,2:8,3:20,4:6,5:15,6:9};
+BOOKS.forEach(b => { b.stock = STOCK0[b.id] ?? 10; });
+const ADMIN = {user:'admin', pass:'aghrypp2026'};
+const KURIR = [{id:'reg',n:'JNE REG',p:18000},{id:'jt',n:'J&T Express',p:16000},{id:'sicepat',n:'SiCepat Halu',p:15000},{id:'toko',n:'Ambil di Toko',p:0}];
+const BAYAR = ['QRIS','Transfer Virtual Account','E-Wallet'];
+const ORDER_TABS = ['Semua','Belum Bayar','Dikemas','Dikirim','Selesai'];
+let orders = [];
+let orderTab = 0;
+let isAdmin = false;
+let adminTab = 'katalog';
+let editingId = null;
+let checkoutDraft = {kurir:1, bayar:0, nama:'', hp:'', alamat:''};
+
+function addPhys(id){ addCart(id,'phys'); }
+function addEbook(id){ addCart(id,'ebook'); }
+
+function bookCard(b, mode){
+  const isOwned = owned.includes(b.id);
+  let actions, price, extra = '';
+  if(mode === 'books'){
+    actions = b.stock <= 0 ? `<button disabled style='opacity:.4'>Habis</button>` : `<button onclick='addPhys(${b.id})'>+ Fisik</button>`;
+    price = `<span>Fisik <b>${rp(b.p)}</b></span>`;
+    extra = `<span style='opacity:.6'>Stok ${b.stock}</span>`;
+  } else {
+    actions = isOwned ? `<button class='on' onclick='openReader(${b.id})'>Baca</button>` : `<button onclick='addEbook(${b.id})'>Beli Ebook</button>`;
+    price = `<span>Ebook <b>${rp(b.e)}</b></span>`;
+  }
+  return `<article class='card'>
+    ${coverHTML(b)}
+    <div class='badge'>${isOwned && mode==='ebooks' ? 'Dimiliki' : b.cat}</div>
+    <h3>${b.t}</h3>
+    <div class='by'>${b.a} · ${b.pg} hlm</div>
+    <p style='font-size:.82rem;opacity:.7'>${b.s}</p>
+    <div class='prices'>${price}${extra}</div>
+    <div class='acts'>${actions}</div>
+  </article>`;
+}
+
+function renderAll(){
+  renderHero(); renderFeat();
+  renderFilters('books','filtersBooks','gridBooks','books');
+  renderFilters('ebooks','filtersEbooks','gridEbooks','ebooks');
+  renderLibrary(); renderCart(); renderOrders(); renderAdmin();
+}
+
+// --- checkout ---
+function checkout(){
+  if(!cart.length){ toast('Keranjang kosong'); return; }
+  $('cartPanel').classList.remove('open');
+  renderCheckout();
+  $('checkout').classList.add('open');
+}
+function closeCheckout(){ $('checkout').classList.remove('open'); }
+function setKurir(i){ checkoutDraft.kurir = i; renderCheckout(); }
+function setBayar(i){ checkoutDraft.bayar = i; renderCheckout(); }
+function renderCheckout(){
+  const hasPhys = cart.some(i=>i.type==='phys');
+  const sub = cart.reduce((s,i)=>s+i.price,0);
+  const ongkir = hasPhys ? KURIR[checkoutDraft.kurir].p : 0;
+  $('coItems').innerHTML = cart.map(i=>`<div class='ci'><span>${i.name} <span style='opacity:.5'>· ${i.type==='ebook'?'Ebook':'Fisik'}</span></span><span>${rp(i.price)}</span></div>`).join('');
+  $('coShip').style.display = hasPhys ? 'block' : 'none';
+  $('coKurir').innerHTML = KURIR.map((k,i)=>`<button class='${checkoutDraft.kurir===i?'on':''}' onclick='setKurir(${i})'>${k.n} · ${rp(k.p)}</button>`).join('');
+  $('coBayar').innerHTML = BAYAR.map((m,i)=>`<button class='${checkoutDraft.bayar===i?'on':''}' onclick='setBayar(${i})'>${m}</button>`).join('');
+  $('coSub').textContent = rp(sub);
+  $('coOngkir').textContent = rp(ongkir);
+  $('coTotal').textContent = rp(sub + ongkir);
+}
+function placeOrder(){
+  const hasPhys = cart.some(i=>i.type==='phys');
+  const d = checkoutDraft;
+  if(hasPhys){
+    if(!d.nama.trim() || !d.hp.trim() || !d.alamat.trim()){ toast('Lengkapi nama, nomor HP, dan alamat'); return; }
+    const habis = cart.filter(i=>i.type==='phys').map(i=>BOOKS.find(b=>b.id===i.id)).find(b=>b.stock<=0);
+    if(habis){ toast(habis.t + ' sudah habis'); return; }
+  }
+  const kurir = KURIR[d.kurir];
+  const ongkir = hasPhys ? kurir.p : 0;
+  const total = cart.reduce((s,i)=>s+i.price,0) + ongkir;
+  const no = 'AGH' + Date.now().toString().slice(-8);
+  orders.unshift({no, date:new Date().toLocaleDateString('id-ID'), items:cart.map(i=>({...i})), ongkir, total, status:'Belum Bayar', hasPhys, kurir:kurir.n, bayar:BAYAR[d.bayar], ship:{nama:d.nama, hp:d.hp, alamat:d.alamat}, resi:''});
+  cart = [];
+  closeCheckout();
+  renderAll();
+  go('orders'); route();
+  toast('Pesanan ' + no + ' dibuat. Silakan selesaikan pembayaran.');
+}
+
+// --- pesanan ---
+function payOrder(i){
+  const o = orders[i]; if(!o) return;
+  o.items.forEach(it=>{
+    if(it.type==='ebook' && !owned.includes(it.id)) owned.push(it.id);
+    if(it.type==='phys'){ const b = BOOKS.find(x=>x.id===it.id); if(b) b.stock = Math.max(0, b.stock-1); }
+  });
+  if(o.hasPhys){ o.status='Dikemas'; toast('Pembayaran diterima. Pesanan sedang dikemas.'); }
+  else { o.status='Selesai'; toast('Pembayaran berhasil. Ebook sudah ada di My Library.'); }
+  renderAll();
+}
+function cancelOrder(i){ orders.splice(i,1); renderAll(); toast('Pesanan dibatalkan'); }
+function receiveOrder(i){ orders[i].status='Selesai'; renderAll(); toast('Terima kasih, pesanan selesai'); }
+function shipOrder(i){
+  const o = orders[i]; if(!o) return;
+  o.resi = 'AGH' + Math.floor(100000000 + Math.random()*900000000);
+  o.status = 'Dikirim'; renderAll(); toast('Resi dibuat: ' + o.resi);
+}
+function renderOrders(){
+  $('orderTabs').innerHTML = ORDER_TABS.map((t,i)=>`<button class='${orderTab===i?'on':''}' onclick='setOrderTab(${i})'>${t}</button>`).join('');
+  const f = ORDER_TABS[orderTab];
+  const list = orders.filter(o => f==='Semua' || o.status===f);
+  $('orderList').innerHTML = list.length ? list.map(o=>orderCard(o, orders.indexOf(o))).join('') : `<p class='empty'>Belum ada pesanan di status ini.</p>`;
+}
+function setOrderTab(i){ orderTab = i; renderOrders(); }
+function orderCard(o, i){
+  const items = o.items.map(it=>`<div class='ci' style='border:0;padding:.3rem 0'><span>${it.name} <span style='opacity:.5'>· ${it.type==='ebook'?'Ebook':'Fisik'}</span></span><span>${rp(it.price)}</span></div>`).join('');
+  let act = '';
+  if(o.status==='Belum Bayar') act = `<button onclick='payOrder(${i})'>Bayar (Simulasi)</button><button onclick='cancelOrder(${i})'>Batalkan</button>`;
+  if(o.status==='Dikirim') act = `<button onclick='receiveOrder(${i})'>Pesanan Diterima</button>`;
+  const info = o.hasPhys
+    ? `<div style='font-size:.75rem;opacity:.6;margin-top:.6rem'>Kirim ke ${o.ship.nama} · ${o.ship.hp}<br>${o.ship.alamat}<br>${o.kurir}${o.resi ? ` · Resi <b style='color:var(--gold)'>${o.resi}</b>` : ''}</div>`
+    : `<div style='font-size:.75rem;opacity:.6;margin-top:.6rem'>Produk digital · akses ada di My Library</div>`;
+  return `<article class='card' style='margin-bottom:1.5rem'>
+    <div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.75rem'><span>AGHRYPP. Official · <b>${o.no}</b> · ${o.date}</span><span class='badge'>${o.status}</span></div>
+    ${items}
+    <div class='prices' style='margin-top:.4rem'><span>Ongkir ${rp(o.ongkir)}</span><span>Total <b>${rp(o.total)}</b></span></div>
+    ${info}
+    <div class='acts' style='margin-top:.6rem'>${act}</div>
+  </article>`;
+}
+
+// --- admin ---
+function adminLogin(){
+  const u = $('aUser').value.trim(), p = $('aPass').value;
+  if(u===ADMIN.user && p===ADMIN.pass){ isAdmin = true; $('aPass').value=''; toast('Selamat datang, Admin'); renderAdmin(); }
+  else toast('Username atau password salah');
+}
+function adminLogout(){ isAdmin = false; renderAdmin(); }
+function setAdminTab(i){ adminTab = i===1 ? 'pesanan' : 'katalog'; renderAdmin(); }
+function renderAdmin(){
+  $('adminGate').style.display = isAdmin ? 'none' : 'block';
+  $('adminPanel').style.display = isAdmin ? 'block' : 'none';
+  if(!isAdmin) return;
+  $('aKatalog').style.display = adminTab==='katalog' ? 'block' : 'none';
+  $('aPesanan').style.display = adminTab==='pesanan' ? 'block' : 'none';
+  document.querySelectorAll('.atab').forEach((b,i)=>b.classList.toggle('on', (i===0) === (adminTab==='katalog')));
+  $('aRows').innerHTML = BOOKS.map(b=>`<tr><td style='display:flex;gap:.8rem;align-items:center'>${b.img ? `<img src='${b.img}' style='width:36px;height:52px;object-fit:cover;flex:none'>` : `<span style='display:inline-block;width:36px;height:52px;flex:none;border:1px solid var(--line)'></span>`}<div>${b.t}<div style='opacity:.5;font-size:.7rem'>${b.a}</div></div></td><td>${b.cat}</td><td>${rp(b.p)}</td><td>${rp(b.e)}</td><td>${b.stock}</td><td style='white-space:nowrap'><button onclick='editBook(${b.id})'>Edit</button> <button onclick='deleteBook(${b.id})'>Hapus</button></td></tr>`).join('');
+  $('aOrders').innerHTML = orders.length ? orders.map((o,i)=>`<div class='lib-row'><div><b>${o.no}</b> · ${o.ship.nama || 'Digital'}<div style='font-size:.75rem;opacity:.6'>${o.items.map(it=>it.name).join(', ')} · ${rp(o.total)}</div>${o.resi ? `<div style='font-size:.75rem;color:var(--gold)'>Resi ${o.resi}</div>` : ''}</div><div style='display:flex;gap:.6rem;align-items:center'><span class='badge'>${o.status}</span>${o.status==='Dikemas' ? `<button onclick='shipOrder(${i})'>Kirim</button>` : ''}</div></div>`).join('') : `<p class='empty'>Belum ada pesanan.</p>`;
+}
+function openBookForm(id){
+  const b = id ? BOOKS.find(x=>x.id===id) : null;
+  editingId = b ? b.id : null;
+  const v = b || {t:'',a:'',cat:'Filsafat',pg:'',p:'',e:'',stock:'',s:''};
+  $('fbTitle').textContent = b ? 'Edit Buku' : 'Tambah Buku';
+  $('fT').value = v.t; $('fA').value = v.a; $('fC').value = v.cat; $('fPg').value = v.pg;
+  $('fP').value = v.p; $('fE').value = v.e; $('fStock').value = v.stock; $('fS').value = v.s;
+  $('bookForm').style.display = 'block';
+  coverDraft = v.img || null; $('fImgFile').value = ''; updateCoverPreview();
+  $('bookForm').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function editBook(id){ openBookForm(id); }
+function closeBookForm(){ $('bookForm').style.display = 'none'; editingId = null; }
+function saveBook(){
+  const data = {t:$('fT').value.trim(), a:$('fA').value.trim(), cat:$('fC').value.trim() || 'Lainnya', pg:+$('fPg').value || 0, p:+$('fP').value || 0, e:+$('fE').value || 0, stock:+$('fStock').value || 0, s:$('fS').value.trim()};
+  if(!data.t || !data.a){ toast('Judul dan penulis wajib diisi'); return; }
+  if(editingId){ Object.assign(BOOKS.find(x=>x.id===editingId), data); }
+  else { const id = Math.max(0, ...BOOKS.map(b=>b.id)) + 1; BOOKS.push({id, c:'#1d1b18', g:'#C9A66B', feat:0, ...data}); }
+  if(editingId){ BOOKS.find(x=>x.id===editingId).img = coverDraft; } else { BOOKS[BOOKS.length-1].img = coverDraft; }
+  closeBookForm(); renderAll(); toast('Katalog diperbarui');
+}
+function deleteBook(id){
+  const idx = BOOKS.findIndex(x=>x.id===id); if(idx<0) return;
+  const nama = BOOKS[idx].t; BOOKS.splice(idx,1);
+  renderAll(); toast('Dihapus: ' + nama);
+}
+
+// --- gambar sampul ---
+function coverHTML(b, small){
+  if(!b.img) return coverHTMLOld(b, small);
+  return `<div class='${small ? 'face' : 'cover'}' style='padding:0;overflow:hidden'><img src='${b.img}' alt='' style='width:100%;height:100%;object-fit:cover;display:block'></div>`;
+}
+let coverDraft = null;
+function updateCoverPreview(){
+  $('coverPrev').innerHTML = coverDraft ? `<img src='${coverDraft}' style='width:100%;height:100%;object-fit:cover'>` : `<span style='font-size:.65rem;opacity:.5;text-align:center;padding:.4rem'>Belum ada gambar</span>`;
+}
+function onCoverFile(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  if(!f.type.startsWith('image/')){ toast('File harus berupa gambar'); input.value = ''; return; }
+  if(f.size > 3*1024*1024){ toast('Ukuran gambar maksimal 3 MB'); input.value = ''; return; }
+  const r = new FileReader();
+  r.onload = () => { coverDraft = r.result; updateCoverPreview(); toast('Gambar sampul dipasang. Klik Simpan.'); };
+  r.readAsDataURL(f);
+}
+function removeCover(){ coverDraft = null; $('fImgFile').value = ''; updateCoverPreview(); }
+
+renderAll();
+route();
+</script>
+</body>
+</html>
